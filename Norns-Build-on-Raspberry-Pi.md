@@ -137,7 +137,6 @@ comment out dhcp/interfaces copies so it does not hose your wifi when you instal
 > `#sudo cp config/interfaces /etc/network/interfaces  `  
 > `#sudo systemctl disable dhcpcd.service  `  
 
-
     nano config/norns-init.service   
 
 comment out these lines for analog gain stage (put # in front, we dont want any i2cset)  
@@ -164,7 +163,7 @@ comment out i2cset for analog gain stages again
 	
 may need to comment out Mixer line depending on your DAC setup  
 	
-# now run setup.sh  
+### now run setup.sh  
 
     ./setup.sh
 
@@ -179,6 +178,8 @@ follow instructions for apt-get, accept all defaults
     sudo apt install libmonome-dev libnanomsg-dev supercollider-language supercollider-server supercollider-dev liblua5.3-dev libudev-dev libevdev-dev liblo-dev libcairo2-dev liblua5.3-dev libavahi-compat-libdnssd-dev libasound2-dev dnsmasq hostapd  
     sudo apt install sc3-plugins ladspalist  
     sudo apt install usbmount  
+
+clone norns source
 
     cd ~  
     git clone https://github.com/monome/norns   
