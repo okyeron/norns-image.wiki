@@ -15,4 +15,4 @@ make your changes to the gpios
 
     sudo dtc -W no-unit_address_vs_reg -@ -I dts -O dtb -o norns-buttons-encoders.dtbo norns-buttons-encoders-overlay.dts
 
-     sudo cp norns-buttons-encoders.dtbo /boot/overlays/norns-buttons-encoders.dtbo
+    sudo cp norns-buttons-encoders.dtbo /boot/overlays/norns-buttons-encoders.dtbo
