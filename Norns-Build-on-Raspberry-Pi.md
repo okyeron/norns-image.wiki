@@ -58,14 +58,12 @@ disable need for passwd with sudo
 SSH to the pi with a new terminal. (use `ifconfig` to check IP if needed)
 At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier to cut and paste things.
 
-## Run updates
+## run updates
     sudo apt-get update  
 
-###  Get Git and other build dependencies
+###  get git and other build dependencies
     sudo apt-get install vim git bc i2c-tools  
     sudo apt-get -y install libncurses5-dev  
-
-## continue until you get to the kernel , then stop : )
 
 ### download dt-blob.bin ?
     wget https://monome.nyc3.digitaloceanspaces.com/dt-blob.bin  
@@ -78,7 +76,7 @@ _Note the *release* monome linux source is a older version that won't work on a 
 
 **Note: The compile process will take about 90 mintues or more on a RasPi 3b**  
 
-### Get Linux sources
+### get linux sources
 **official RasPi Linux source (most recent)**  
 
 	git clone --depth=1 https://github.com/raspberrypi/linux
