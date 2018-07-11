@@ -73,6 +73,11 @@ At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier 
 
 ## update / recompile kernel
 
+Choose which kernel you want to use.  
+_Note the *release* monome linux source is a older version that won't work on a Raspberry Pi 3b+ _  
+
+**Note: The compile process will take about 90 mintues or more on a RasPi 3b**  
+
 ### Get Linux sources
 **official RasPi Linux source (most recent)**  
 
@@ -86,10 +91,6 @@ At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier 
 
 	git clone --depth=1 https://github.com/monome/linux/tree/norns-4.14.y
 
-_NOTE THE MONOME SOURCE TREE IS AN OLDER KERNEL VERSION_  
-_Does not include the SH1106 display files for example._
-
-**Note: The compile process will take about 90 mintues or more on a RasPi 3b**  
 
 ### for RASPBERRY PI 2, PI 3, AND COMPUTE MODULE 3  
 
