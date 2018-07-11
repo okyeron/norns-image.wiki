@@ -71,7 +71,7 @@ At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier 
 
 ## update / recompile kernel
 
-Choose which kernel you want to use.  
+Choose which linux source you want to use from the options below.  
 _Note the *release* monome linux source is a older version that won't work on a Raspberry Pi 3b+ _  
 
 **Note: The compile process will take about 90 mintues or more on a RasPi 3b**  
@@ -90,7 +90,7 @@ _Note the *release* monome linux source is a older version that won't work on a 
 	git clone --depth=1 https://github.com/monome/linux/tree/norns-4.14.y
 
 
-### for RASPBERRY PI 2, PI 3, AND COMPUTE MODULE 3  
+### for raspberry pi 2, pi 3, and compute module 3  
 
     cd linux
     KERNEL=kernel7
