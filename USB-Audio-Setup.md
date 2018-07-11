@@ -104,7 +104,7 @@ comment out
 
     aplay -l
 
-use that with hw:(card name here) below  
+Look for CARD=(card name) and use that with hw:(card name) below  
 
     export JACK_NO_AUDIO_RESERVATION=1  
     jackd -R -P 95 -d alsa -d hw:PLAY -r 48000 -n 3 -p 128 -S -s  
