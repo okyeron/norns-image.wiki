@@ -6,9 +6,14 @@ Boot up your pi and connect your USB Audio device. Get some info from dmesg to c
 
 look for something like `usbcore: registered new interface driver snd-usb-audio` to see if the device is loading.
 
-check your audio setup with
+check your audio setup (these are very handy to check things later)
 
-    aplay -l   
+    aplay -l   (list all soundcards and digital audio devices)   
+
+or 
+
+    aplay -L   (list device names)  
+
 
 ### get i2c, alsa stuff
 
@@ -17,7 +22,7 @@ check your audio setup with
     sudo apt-get install libasound-dev  
     sudo apt-get install alsa-utils  
 
-update boot config  
+### update boot config  
 
     sudo nano /boot/config.txt  
 
@@ -57,7 +62,7 @@ add
 > `# options snd-usb-audio index=-2`
 
 
-Remove unwanted devices from alsa.conf  
+### Remove unwanted devices from alsa.conf  
 
     sudo nano /usr/share/alsa/alsa.conf   
 
@@ -78,11 +83,11 @@ comment out
 	`#pcm.modem cards.pcm.modem`
 	`#pcm.phoneline cards.pcm.phoneline`
 
-restart alsa  
+### restart alsa  
 	
     sudo /etc/init.d/alsa-utils restart  
 
-check your device name  
+### check your device name  
 
     aplay -l   
 
@@ -95,15 +100,11 @@ check your device name
 
     amixer cset numid=3 0%  
 
-    aplay -L   
-
-
-### get your device name
-    aplay -l   
-
-use that with hw:(card name here) below
-
 ### Test if jackd is working  
+
+    aplay -l
+
+use that with hw:(card name here) below  
 
     export JACK_NO_AUDIO_RESERVATION=1  
     jackd -R -P 95 -d alsa -d hw:PLAY -r 48000 -n 3 -p 128 -S -s  
