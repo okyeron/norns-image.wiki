@@ -1,4 +1,4 @@
-# USB Audio Config
+# Norns USB Audio Config
 
 Boot up your pi and connect your USB Audio device. Get some info from dmesg to check the device
 
