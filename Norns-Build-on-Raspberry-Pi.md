@@ -10,7 +10,7 @@ http://downloads.raspberrypi.org/raspbian/images/raspbian-2017-12-01/
 https://etcher.io is a great tool for this
 
 ### setup for ssh and wifi
-Add `ssh` and `wpa-supplicant.conf` files to boot partition of sd card.   
+Add `ssh` and `wpa-supplicant.conf` files to boot partition of sd card so you can run headless.   
 Details here https://caffinc.github.io/2016/12/raspberry-pi-3-headless/
 
 ## boot the pi and setup users
@@ -177,11 +177,11 @@ comment out these lines for analog gain stage (put # in front, we dont want any 
 > `#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x00  `  
 > `#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x40  `  
 
-# may need to comment out Mixer line  
+may also need to comment out Mixer line depending on your soundcard needs
 
     nano config/norns-jack.service  
 
-change to your soundcard, if your using a usb soundcard, you'll probably need to change buffer size (-p)   
+change to your soundcard if needed. if you're using a usb soundcard, you'll probably need to change buffer size (-p)   
 
     nano config/norns-maiden.service   
 
@@ -216,9 +216,13 @@ follow instructions for apt-get, accept all defaults
     cd ~  
     git clone https://github.com/monome/norns   
 
+update systemd-udevd.service   
+
     sudo nano /lib/systemd/system/systemd-udevd.service   
 
 change `slave` to `shared`
+
+### configure and compile norns  
 
     cd norns  
     ./waf configure  
@@ -228,52 +232,51 @@ run sclang
 
     sclang
 
-### install sc
+## install supercollider (sc)  
     cd sc  
     ./install.sh  
 
-### more details at: https://github.com/monome/norns/blob/master/readme-setup.md
+more details at: https://github.com/monome/norns/blob/master/readme-setup.md
 
-### install dust
+## install dust
 
     cd ~  
     git clone https://github.com/monome/dust  
 
-### Maiden 
+# Maiden 
 
 ### install maiden  
 (see https://github.com/monome/maiden/blob/dev/README.md)  
 
-### Install go
+### install go
 
-		wget https://storage.googleapis.com/golang/go1.9.linux-armv6l.tar.gz
-		sudo tar -C /usr/local -xzf go1.9.linux-armv6l.tar.gz
+    wget https://storage.googleapis.com/golang/go1.9.linux-armv6l.tar.gz   
+    sudo tar -C /usr/local -xzf go1.9.linux-armv6l.tar.gz   
 
-		wget https://github.com/Masterminds/glide/releases/download/v0.13.1/glide-v0.13.1-linux-armv7.tar.gz
-		tar xvzf glide-v0.13.1-linux-armv7.tar.gz linux-armv7/glide
-		sudo mv linux-armv7/glide /usr/local/go/bin/
-		rm -rf linux-armv7 *.tar.gz
+    wget https://github.com/Masterminds/glide/releases/download/v0.13.1/glide-v0.13.1-linux-armv7.tar.gz   
+    tar xvzf glide-v0.13.1-linux-armv7.tar.gz linux-armv7/glide  
+    sudo mv linux-armv7/glide /usr/local/go/bin/  
+    rm -rf linux-armv7 *.tar.gz  
 
 ### set go path
-		export PATH=$PATH:/usr/local/go/bin (add to .profile too)
-		export GOPATH=$HOME/go (add to .profile too)
-		export GOBIN=/usr/local/go/bin/
+    export PATH=$PATH:/usr/local/go/bin (add to .profile too)  
+    export GOPATH=$HOME/go (add to .profile too)  
+    export GOBIN=/usr/local/go/bin/  
 
-		go get -d github.com/monome/maiden
-		cd ~/go/src/github.com/monome/maiden
-		glide install
-		go build
+    go get -d github.com/monome/maiden  
+    cd ~/go/src/github.com/monome/maiden  
+    glide install  
+    go build
 
-		cd ~
-		ln -s ~/go/src/github.com/monome/maiden
+    cd ~  
+    ln -s ~/go/src/github.com/monome/maiden  
 
 
 ### test  
     ./maiden -debug -app app/build/ -data ~/norns/lua  
 
-## Maiden UI
+## Maiden UI install
 https://github.com/monome/maiden/blob/dev/app/README.md
-
 
 ### first install node.js  
 
@@ -288,6 +291,7 @@ https://github.com/monome/maiden/blob/dev/app/README.md
     yarn install  
     yarn build  
 
+# Troubleshooting
 
 ### WiFi problem? (norns-init.service wont launch)  
 
@@ -297,7 +301,8 @@ run wifi scripts to set them up the first time
     ./wifi.sh scan   
     ./wifi.sh on   
 
-###  reboot
+reboot
+
 
 # DAC Audio Config
 
@@ -411,19 +416,16 @@ check  in /boot/config.txt if it loads the button/encoder overlay:
 
 ## NORNS MODS FOR WM8731 codec
 
-### edit norns/lua/menu.lua
-remove/comment lines 553,554 
-USE LUA COMMENTS OR THINGS WILL BREAK
+edit norns/lua/menu.lua  
+remove/comment lines 553,554   
+USE LUA COMMENTS OR THINGS WILL BREAK  
+
      --if menu.alt == false then screen.text_right(norns.battery_percent)
      --else screen.text_right(norns.battery_current.."mA") end
 
 
-
-
-
-### norns/matron/src/hardware/screen.c
-
-### at line 138 - change to fb1
+norns/matron/src/hardware/screen.c
+at line 138 - change to fb1
 
 `void screen_init(void) {`
 `surfacefb = cairo_linuxfb_surface_create("/dev/fb0");`
@@ -434,30 +436,21 @@ USE LUA COMMENTS OR THINGS WILL BREAK
 # SAMBA
 See  https://oshlab.com/setting-samba-raspberry-pi/
 
-    sudo apt-get install samba samba-common-bin
-    sudo nano /etc/samba/smb.conf
+    sudo apt-get install samba samba-common-bin  
+    sudo nano /etc/samba/smb.conf  
 
-    `wins support = yes`
+>  `wins support = yes`  
 
-`[Terminal Tedium]`
- `path=/home/pi/terminal_tedium`
- `browseable=Yes`
- `writeable=Yes`
- `only guest=no`
- `create mask=0777`
- `directory mask=0777`
+>  `[norns]`  
+>  `path=/home/we`  
+>  `browseable=Yes`  
+>  `writeable=Yes`  
+>  `only guest=no`  
+>  `create mask=0777`  
+>  `directory mask=0777`  
 
-`[PdPatch]`
- `comment=Pd Patch Share`
- `path=/home/pi/pdpatch`
- `browseable=Yes`
- `writeable=Yes`
- `only guest=no`
- `create mask=0777`
- `directory mask=0777`
- `public=no`
+then  
 
-then
     sudo smbpasswd -a pi  
 
     sudo update-rc.d smbd enable  
