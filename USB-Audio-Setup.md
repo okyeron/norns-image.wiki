@@ -1,5 +1,15 @@
 # USB Audio Config
 
+Boot up your pi and connect your USB Audio device. Get some info from dmesg to check the device
+
+     dmesg | grep usb
+
+look for something like `usbcore: registered new interface driver snd-usb-audio` to see if the device is loading.
+
+check your audio setup with
+
+    aplay -l   
+
 ### get i2c, alsa stuff
 
     sudo apt-get install -y i2c-tools   
@@ -11,14 +21,43 @@ update boot config
 
     sudo nano /boot/config.txt  
 
-`dtparam=audio=off `
-`dtparam=i2c_arm=on`
-`dtparam=spi=on`
-`dtparam=i2s=on`
-`dtoverlay=i2s-mmap`
-`dtoverlay=rpi-proto`
+`dtparam=audio=off `  
+`dtparam=i2c_arm=on`  
+`dtparam=spi=on`  
+`dtparam=i2s=on`  
+`dtoverlay=i2s-mmap`  
+`dtoverlay=rpi-proto`  
 
-    sudo nano /etc/modprobe.d/alsa-base.conf  
+### blacklist onboard audio
+edit  raspi-blacklist.conf  
+
+    sudo nano /etc/modprobe.d/raspi-blacklist.conf  
+
+add  
+>  `blacklist snd_bcm2835`
+
+### edit asound.conf  
+
+    sudo nano /etc/asound.conf  
+
+add  
+
+     pcm.!default  {  
+       type hw card 0  
+     }  
+
+    ctl.!default {  
+      type hw card 0  
+    }  
+
+### (not sure this is needed with stretch) Comment out `options snd-usb-audio` so usb can load first
+
+    sudo nano /lib/modprobe.d/aliases.conf  
+
+> `# options snd-usb-audio index=-2`
+
+
+Remove unwanted devices from alsa.conf  
 
     sudo nano /usr/share/alsa/alsa.conf   
 
@@ -43,23 +82,10 @@ restart alsa
 	
     sudo /etc/init.d/alsa-utils restart  
 
-get your device name  
+check your device name  
 
     aplay -l   
 
-### edit asound.conf  
-
-    sudo nano /etc/asound.conf  
-
-add  
-
-     pcm.!default  {  
-       type hw card 0  
-     }  
-
-    ctl.!default {  
-      type hw card 0  
-    }  
 
 ### set mixer values (names may be different depending on soundcard)  
 
@@ -69,20 +95,8 @@ add
 
     amixer cset numid=3 0%  
 
-    aplay -l   
+    aplay -L   
 
-
-### blacklist onboard audio
-edit  raspi-blacklist.conf  
-
-    sudo nano /etc/modprobe.d/raspi-blacklist.conf  
-
-add  
->  `blacklist snd_bcm2835`
-
-### Comment out `options snd-usb-audio` so usb can load first
-    sudo nano /lib/modprobe.d/aliases.conf
-	`# options snd-usb-audio index=-2`
 
 ### get your device name
     aplay -l   
@@ -102,4 +116,3 @@ settings note from shreeswifty:
 
     sudo nano ~/norns-image/config/jackdrc  
     sudo nano ~/norns-image/config/norns-jack.service  
-
