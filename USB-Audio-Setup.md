@@ -59,7 +59,7 @@ add
       type hw card 0  
     }  
 
-### (not sure this is needed with stretch) Comment out `options snd-usb-audio` so usb can load first
+### (not sure this is needed with stretch) Comment out `options snd-usb-audio` so usb can load first (or set it to zero)
 
     sudo nano /lib/modprobe.d/aliases.conf  
 
@@ -103,6 +103,12 @@ comment out
     sudo alsactl store  
 
     amixer cset numid=3 0%  
+
+### Test audio  
+
+    speaker-test -c2 (noise)
+    speaker-test -t sine -f 440 -c 2 -Dplug:sysdefault  (440hz sine wave)
+
 
 ### Test if jackd is working  
 
