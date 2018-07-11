@@ -179,11 +179,11 @@ clone norns source
     cd ~  
     git clone https://github.com/monome/norns   
 
-update systemd-udevd.service   
+for usb sync/etc via menu - change usbmount MountFlags in systemd-udevd.service   
 
     sudo nano /lib/systemd/system/systemd-udevd.service   
 
-change `slave` to `shared`
+change `MountFlags=slave` to `MountFlags=shared`
 
 ### configure and compile norns  
 
