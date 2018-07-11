@@ -97,38 +97,6 @@ _Does not include the SH1106 display files for example._
     KERNEL=kernel7
     make bcm2709_defconfig 
 
-### Framebuffer drivers for TFT displays? (most can probably skip this)
-	
-	# this one is already in the monome/linux distrib
-	
-	# add SSD1332 driver file to /linux/drivers/staging/fbtft/
-	# edit sftp:/norns.local/home/we/linux/drivers/staging/fbtft/Makefile
-	# add
-	obj-$(CONFIG_FB_TFT_SSD1322)      += fb_ssd1322.o
-
-	# edit /linux/drivers/staging/fbtft/Kconfig
-	# add
-	config FB_TFT_SSD1322
-			tristate "FB driver for the SSD1322 OLED Controller"
-			depends on FB_TFT
-			help
-			  Framebuffer support for SSD1322
-#and/or   
-
-	# this one is missing 
-	# add SH1106 driver file to /linux/drivers/staging/fbtft/ via ftp, or whatever
-	# edit sftp:/norns.local/home/we/linux/drivers/staging/fbtft/Makefile
-	# add
-	obj-$(CONFIG_FB_TFT_SH1106)      += fb_sh1106.o
-
-	# edit /linux/drivers/staging/fbtft/Kconfig
-	# add
-	config FB_TFT_SH1106
-			tristate "FB driver for the SH1106 OLED Controller"
-			depends on FB_TFT
-			help
-			  Framebuffer support for SH1106
-
 ### configure  
 
     make menuconfig
