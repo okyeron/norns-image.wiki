@@ -105,11 +105,6 @@ _Note the *release* monome linux source is a older version that won't work on a 
 > `Kernel Features —> Preemption Model (Preemptible Kernel (Low-Latency Desktop))`  
 > `CPU Power Management —> CPU Frequency scaling —> Default CPUFreq governor (performance)`  
 
-### Displays?  
-> `Device Drivers  ---> Staging Drivers ---> Support for small TFT LCD display modules  --->`  
-> `<M>   SH1106 driver`  
-> `<M>   SSD1322 driver`  
-
 ### Compile Linux Sources  
 
     make -j4 zImage modules dtbs  
