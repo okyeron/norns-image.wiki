@@ -6,13 +6,17 @@ Boot up your pi and connect your USB Audio device. Get some info from dmesg to c
 
 look for something like `usbcore: registered new interface driver snd-usb-audio` to see if the device is loading.
 
-check your audio setup (these are very handy to check things later)
+### useful commands
+
+check your audio setup (these are all very handy to check things later)
 
     aplay -l   (list all soundcards and digital audio devices)   
-
-or 
-
     aplay -L   (list device names)  
+
+    amixer    (command-line mixer for ALSA soundcard driver)
+    amixer controls
+
+    alsamixer  (gui version of mixer controls)
 
 
 ### get i2c, alsa stuff
