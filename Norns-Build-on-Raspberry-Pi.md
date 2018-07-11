@@ -71,21 +71,25 @@ At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier 
     wget https://monome.nyc3.digitaloceanspaces.com/dt-blob.bin  
     sudo mv dt-blob.bin /boot/  
 
-## update kernel
+## update / recompile kernel
 
-### Get Linux sources, which will take some time
-**Raspi Linux source (most recent)**  
+### Get Linux sources
+**official RasPi Linux source (most recent)**  
 
 	git clone --depth=1 https://github.com/raspberrypi/linux
 
-**OR PROBABLY BETTER TO USE THIS ONE**  
+**or monome norns linux source tree (norns-20171029-1 branch)**  
 
 	git clone --depth=1 https://github.com/monome/linux
 
+**or monome norns source tree for RasPi 3b+ compatibility (norns-4.14.y branch)**  
+
+	git clone --depth=1 https://github.com/monome/linux/tree/norns-4.14.y
 
 _NOTE THE MONOME SOURCE TREE IS AN OLDER KERNEL VERSION_  
 _Does not include the SH1106 display files for example._
 
+**Note: The compile process will take about 90 mintues or more on a RasPi 3b**  
 
 ### for RASPBERRY PI 2, PI 3, AND COMPUTE MODULE 3  
 
