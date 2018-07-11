@@ -1,17 +1,20 @@
+# Norns Build on Raspberry Pi
+
+## get started
+
 ### Download raspbian stretch lite 
 https://www.raspberrypi.org/downloads/  
 http://downloads.raspberrypi.org/raspbian/images/raspbian-2017-12-01/
 
 ### write to sdcard 
-https://etcher.io
+https://etcher.io is a great tool for this
 
-### add ssh and wpa-supplicant files to boot partition of sd card 
- some details here https://caffinc.github.io/2016/12/raspberry-pi-3-headless/
+### setup for ssh and wifi
+Add `ssh` and `wpa-supplicant.conf` files to boot partition of sd card.   
+Details here https://caffinc.github.io/2016/12/raspberry-pi-3-headless/
 
-### Boot the PI
-
-### follow norns setup
-https://github.com/monome/norns-image/blob/master/build-dev-image.md
+## boot the pi and setup users
+At the start it will be helpful to have the pi hooked up to an HDMI screen and a USB keyboard.
 
 ### raspi-config to setup user pw, network, etc
 (For Localization: `All locations` will take a long time, maybe skip this and just select your own region )
@@ -25,20 +28,23 @@ https://github.com/monome/norns-image/blob/master/build-dev-image.md
 `Advanced > Expand File System`  
 `Localization > (en-US-UTF8, US-UTF8)`  
 
-### Exit, Reboot
+exit, reboot  
+
+    sudo reboot
+
 ### check IP address  
     ifconfig  
 
-### change user name: we  
+### change default user name 
 
     sudo passwd root  
 
-logout, login as root  
+logout, the login again as `root`  
 
     usermod -l we -d /home/we -m pi  
     groupmod --new-name we pi  
 
-exit, login as we  
+exit, login as `we`  
 
     sudo passwd -l root  
 
@@ -49,10 +55,10 @@ disable need for passwd with sudo
 
 `change 'pi' to 'we'`  
 
-SSH to this IP with a new terminal.
+SSH to the pi with a new terminal. (use `ifconfig` to check IP if needed)
 At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier to cut and paste things.
 
-### Run updates
+## Run updates
     sudo apt-get update  
 
 ###  Get Git and other build dependencies
@@ -77,8 +83,8 @@ At this stage, using ssh to log in remotely w/ `we@norns/sleep` makes it easier 
 	git clone --depth=1 https://github.com/monome/linux
 
 
-### NOTE THE MONOME SOURCE TREE IS AN OLDER KERNEL VERSION
-Does not include the SH1106 display files for example.
+_NOTE THE MONOME SOURCE TREE IS AN OLDER KERNEL VERSION_  
+_Does not include the SH1106 display files for example._
 
 
 ### for RASPBERRY PI 2, PI 3, AND COMPUTE MODULE 3  
@@ -124,14 +130,14 @@ Does not include the SH1106 display files for example.
     make menuconfig
 
 ### update the following  
-`Kernel Features —> Timer Frequenecy —> 1000hz`  
-`Kernel Features —> Preemption Model (Preemptible Kernel (Low-Latency Desktop))`  
-`CPU Power Management —> CPU Frequency scaling —> Default CPUFreq governor (performance)`  
+> `Kernel Features —> Timer Frequenecy —> 1000hz`  
+> `Kernel Features —> Preemption Model (Preemptible Kernel (Low-Latency Desktop))`  
+> `CPU Power Management —> CPU Frequency scaling —> Default CPUFreq governor (performance)`  
 
 ### Displays?  
-`Device Drivers  ---> Staging Drivers ---> Support for small TFT LCD display modules  --->`  
-`<M>   SH1106 driver`  
-`<M>   SSD1322 driver`  
+> `Device Drivers  ---> Staging Drivers ---> Support for small TFT LCD display modules  --->`  
+> `<M>   SH1106 driver`  
+> `<M>   SSD1322 driver`  
 
 ### Compile Linux Sources  
 
@@ -144,52 +150,55 @@ Does not include the SH1106 display files for example.
 
 ###reboot?
 
-### (do clone from git clone https://github.com/monome/norns-image.git )
-
-### setup norns image
+## setup norns image
 
     git clone https://github.com/monome/norns-image.git   
     cd norns-image  
 
-## do not run setup.sh YET
+**do not run setup.sh YET**
 
 ### norns setup config
 
     nano setup.sh  
-	# comment out dhcp/interfaces copies so it does not hose your wifi when you install   
-	#sudo cp config/dhcpcd.conf /etc/dhcpcd.conf  
-	#sudo cp config/interfaces /etc/network/interfaces  
-	#sudo systemctl disable dhcpcd.service  
+
+comment out dhcp/interfaces copies so it does not hose your wifi when you install   
+> `#sudo cp config/dhcpcd.conf /etc/dhcpcd.conf  `  
+> `#sudo cp config/interfaces /etc/network/interfaces  `  
+> `#sudo systemctl disable dhcpcd.service  `  
 
 
     nano config/norns-init.service   
-	# comment out these lines for analog gain stage (put # in front, we dont want any i2cset)  
-	#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x00  
-	#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x40  
 
-	# may need to comment out Mixer line  
+comment out these lines for analog gain stage (put # in front, we dont want any i2cset)  
+> `#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x00  `  
+> `#ExecStart=-/usr/sbin/i2cset -y 1 0x28 0x40  `  
+
+# may need to comment out Mixer line  
 
     nano config/norns-jack.service  
-	# change to your soundcard, if your using a usb soundcard, you'll probably need to change buffer size (-p)   
+
+change to your soundcard, if your using a usb soundcard, you'll probably need to change buffer size (-p)   
 
     nano config/norns-maiden.service   
-	# change exec to maiden (not maiden.arm) Also get the file path right  
-	ExecStart=/home/we/maiden/maiden -fd 3 -app ./app/build -data /home/we/dust -doc /home/we/norns/doc  
-	
+
+change exec to `maiden` (not `maiden.arm`) Also get the file path right   
+
+    ExecStart=/home/we/maiden/maiden -fd 3 -app ./app/build -data /home/we/dust -doc /home/we/norns/doc  
 
     nano scripts/init-norns.sh  
-	# comment out i2cset for analog gain stages again  
-	#sudo i2cset -y 1 0x28 0x00  
-	#sudo i2cset -y 1 0x28 0x40  
+
+comment out i2cset for analog gain stages again  
+> `#sudo i2cset -y 1 0x28 0x00  `  
+> `#sudo i2cset -y 1 0x28 0x40  `  
 	
-	# may need to comment out Mixer line depending on your DAC setup  
+may need to comment out Mixer line depending on your DAC setup  
 	
 # now run setup.sh  
 
     ./setup.sh
 
 
-### install norns
+## install norns
 follow instructions for apt-get, accept all defaults
 
     curl https://keybase.io/artfwo/pgp_keys.asc | sudo apt-key add -  
@@ -204,6 +213,7 @@ follow instructions for apt-get, accept all defaults
     git clone https://github.com/monome/norns   
 
     sudo nano /lib/systemd/system/systemd-udevd.service   
+
 change `slave` to `shared`
 
     cd norns  
