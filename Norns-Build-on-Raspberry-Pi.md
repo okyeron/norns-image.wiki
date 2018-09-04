@@ -128,8 +128,10 @@ _Note the *release* monome linux source is a older version that won't work on a 
     nano setup.sh  
 
 comment out dhcp/interfaces copies so it does not hose your wifi when you install   
-> `#sudo cp config/dhcpcd.conf /etc/dhcpcd.conf  `  
 > `#sudo cp config/interfaces /etc/network/interfaces  `  
+
+not sure if you need to comment these or leave alone
+> `#sudo cp config/dhcpcd.conf /etc/dhcpcd.conf  `  
 > `#sudo systemctl disable dhcpcd.service  `  
 
     nano config/norns-init.service   
