@@ -1,6 +1,6 @@
 ## MODS FOR FATES/ WM8731 codec pcb
 
-`norns/matron/src/hardware/screen.c`
+Edit `norns/matron/src/hardware/screen.c`
 at line 138 - change `fb0` to `fb1`
 
 ```
