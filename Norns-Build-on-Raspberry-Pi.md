@@ -106,7 +106,7 @@ Kernel Features —> Timer Frequenecy —> 1000hz
 Kernel Features —> Preemption Model (Preemptible Kernel (Low-Latency Desktop))
 CPU Power Management —> CPU Frequency scaling —> Default CPUFreq governor (performance)
 ```
-### enable displays?
+### enable oled displays?
 ```
 Device Drivers  ---> Staging Drivers ---> Support for small TFT LCD display modules  --->
 <M>   SH1106 driver
