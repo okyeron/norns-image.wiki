@@ -5,14 +5,14 @@
     sudo apt-get install alsa-utils  
 
     sudo nano /boot/config.txt  
-
-`dtparam=audio=off `
-`dtparam=i2c_arm=on`
-`dtparam=spi=on`
-`dtparam=i2s=on`
-`dtoverlay=i2s-mmap`
-`dtoverlay=rpi-proto`
-
+```
+dtparam=audio=off 
+dtparam=i2c_arm=on
+dtparam=spi=on
+dtparam=i2s=on
+dtoverlay=i2s-mmap
+dtoverlay=rpi-proto
+```
 
     sudo nano /etc/modprobe.d/alsa-base.conf  
 
