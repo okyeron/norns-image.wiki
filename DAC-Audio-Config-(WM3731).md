@@ -1,15 +1,15 @@
-Install audio libs
+### install audio libs
 ```
     sudo apt-get install -y i2c-tools   
     sudo apt-get install libi2c-dev   
     sudo apt-get install libasound-dev  
     sudo apt-get install alsa-utils  
 ```
-Edit /boot/config.txt 
+### edit /boot/config.txt 
 
     sudo nano /boot/config.txt 
 
-Add the following to config.txt 
+add the following to config.txt 
 ```
     dtparam=audio=off 
     dtparam=i2c_arm=on
@@ -19,7 +19,7 @@ Add the following to config.txt
     dtoverlay=rpi-proto
 ```
 
-edit alsa.conf  
+### edit alsa.conf  
 
     sudo nano /usr/share/alsa/alsa.conf   
 
@@ -41,14 +41,14 @@ comment out
 	#pcm.phoneline cards.pcm.phoneline
 ```
 
-restart alsa
+### restart alsa
     sudo /etc/init.d/alsa-utils restart  
 
 ### check your device name  
 
     aplay -l   
 
-edit asound.conf  
+### edit asound.conf  
 
     sudo nano /etc/asound.conf  
 
@@ -65,6 +65,8 @@ add
 
 ### set mixer values
 ```
+    amixer controls
+
     amixer cset numid=13 on #Output Mixer HiFi  
     amixer cset numid=4 on #line in  
     sudo alsactl store  
@@ -80,4 +82,24 @@ edit  raspi-blacklist.conf
     sudo nano /etc/modprobe.d/raspi-blacklist.conf  
 
 Add
-`blacklist snd_bcm2835`
+```
+blacklist snd_bcm2835
+```
+
+### check mixer settings
+
+    alsamixer
+
+if you change settings then use 'sudo alsactl store' to save them
+
+### test audio
+
+    speaker-test -t sine -f 440 -c 2 -D sysdefault:sndrpiproto
+
+### restart alsa
+
+    alsactl init
+
+### you can reboot your soundcard directly with
+
+    sudo /etc/init.d/alsa-utils restart
