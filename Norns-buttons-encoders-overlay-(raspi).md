@@ -9,7 +9,8 @@ make your changes to the gpios
 
 ### compiling .dts file
 
-`norns-buttons-encoders-overlay.dts` needs to be compiled to `norns-buttons-encoders.dtbo` and then the .dtbo and copy to /boot/overlays/
+`norns-buttons-encoders-overlay.dts` needs to be compiled to `norns-buttons-encoders.dtbo`  
+Then the `.dtbo` should be copied to `/boot/overlays/`
 
     dtc -@ -I dts -O dtb -o norns-buttons-encoders.dtbo norns-buttons-encoders-overlay.dts
 
