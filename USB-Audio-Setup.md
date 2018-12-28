@@ -62,7 +62,9 @@ add
     }  
 ```
 
-### (not sure this is needed with stretch) Comment out `options snd-usb-audio` so usb can load first (or set it to zero)
+### (not sure this is needed with stretch) 
+
+Comment out `options snd-usb-audio` so usb can load first (or set it to zero)
 
     sudo nano /lib/modprobe.d/aliases.conf  
 
