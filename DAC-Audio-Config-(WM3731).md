@@ -1,8 +1,11 @@
-
+Install audio libs
+```
     sudo apt-get install -y i2c-tools   
     sudo apt-get install libi2c-dev   
     sudo apt-get install libasound-dev  
     sudo apt-get install alsa-utils  
+```
+Edit /boot/config.txt 
 
     sudo nano /boot/config.txt 
 
@@ -41,9 +44,11 @@ comment out
 restart alsa
     sudo /etc/init.d/alsa-utils restart  
 
-### get your device name  
+### check your device name  
 
     aplay -l   
+
+edit asound.conf  
 
     sudo nano /etc/asound.conf  
 
@@ -59,7 +64,7 @@ add
 ```
 
 ### set mixer values
-
+```
     amixer cset numid=13 on #Output Mixer HiFi  
     amixer cset numid=4 on #line in  
     sudo alsactl store  
@@ -67,7 +72,7 @@ add
     amixer cset numid=3 0%  
 
     aplay -l   
-
+```
 
 ### blacklist onboard audio
 edit  raspi-blacklist.conf 
