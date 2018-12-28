@@ -114,7 +114,7 @@ comment out
 
     aplay -l
 
-Look for CARD=(card name) and use that with hw:(card name) below  
+Look for CARD=(card name) and use that with hw:(card name) below (in the example, the card name is "PLAY")
 
     export JACK_NO_AUDIO_RESERVATION=1  
     jackd -R -P 95 -d alsa -d hw:PLAY -r 48000 -n 3 -p 128 -S -s  
@@ -123,7 +123,12 @@ settings note from shreeswifty:
 > _you should have it @ 256 with 3 periods (-p flag) / try 2 periods if it makes noise_
 
 
-### edit norns jack configs here  
+### edit norns jack configs here  (this may not be needed if you're using hw:0)
 
     sudo nano ~/norns-image/config/jackdrc  
     sudo nano ~/norns-image/config/norns-jack.service  
+
+
+### List active Jack ports, and optionally display extra information.
+
+    jack_lsp -help
