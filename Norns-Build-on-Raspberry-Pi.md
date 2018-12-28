@@ -267,37 +267,6 @@ execute/test with `./maiden.arm -debug -site ./app/build -data ~/norns/lua/`
     ./maiden -debug -app app/build/ -data ~/norns/lua  
 
 
-# Troubleshooting
-
-### WiFi problem? (norns-init.service wont launch)  
-
-run wifi scripts to set them up the first time  
-
-    cd ~/norns  
-    ./wifi.sh scan   
-    ./wifi.sh on   
-
-reboot
-
-
-## NORNS MODS FOR WM8731 codec
-
-edit norns/lua/menu.lua  
-remove/comment lines 553,554   
-USE LUA COMMENTS OR THINGS WILL BREAK  
-
-     --if menu.alt == false then screen.text_right(norns.battery_percent)
-     --else screen.text_right(norns.battery_current.."mA") end
-
-
-norns/matron/src/hardware/screen.c
-at line 138 - change to fb1
-
-`void screen_init(void) {`
-`surfacefb = cairo_linuxfb_surface_create("/dev/fb0");`
-`if(surfacefb == NULL) { return; }`
-`crfb = cairo_create(surfacefb);`
-
 
 # SAMBA
 See  https://oshlab.com/setting-samba-raspberry-pi/
@@ -322,3 +291,15 @@ then
     sudo update-rc.d smbd enable  
     sudo update-rc.d nmbd enable  
     sudo service smbd restart  
+
+# Troubleshooting
+
+### WiFi problem? (norns-init.service wont launch)  
+
+run wifi scripts to set them up the first time  
+
+    cd ~/norns  
+    ./wifi.sh scan   
+    ./wifi.sh on   
+
+reboot
