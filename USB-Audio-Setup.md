@@ -19,7 +19,7 @@ check your audio setup (these are all very handy to check things later)
     alsamixer  (gui version of mixer controls)
 
 
-### get i2c, alsa stuff
+### install i2c, alsa stuff
 
     sudo apt-get install -y i2c-tools   
     sudo apt-get install libi2c-dev   
