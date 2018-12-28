@@ -156,15 +156,6 @@ may also need to comment out Mixer line depending on your soundcard needs
 
 change to your soundcard if needed. if you're using a usb soundcard, you may need to change buffer size (-p)   
 
-(I think this is deprecated)
-
-~nano config/norns-maiden.service~ 
-
-~change exec to `maiden` (not `maiden.arm`) Also get the file path right~   
-
-~ExecStart=/home/we/maiden/maiden -fd 3 -app ./app/build -data /home/we/dust -doc /home/we/norns/doc~
-
-
     nano scripts/init-norns.sh  
 
 comment out i2cset for analog gain stages again  
@@ -224,7 +215,16 @@ more details at: https://github.com/monome/norns/blob/master/readme-setup.md
 # Maiden 
 
 ### install maiden  
+
+Get/install the most [recent version](https://github.com/monome/maiden/releases)
+
+download to `~/maiden/` and untar
+
+execute/test with `./maiden.arm -debug -site ./app/build -data ~/norns/lua/`
+
 (see https://github.com/monome/maiden/blob/dev/README.md)  
+
+## go/node.js  (this may not be needed now)
 
 ### install go
 
@@ -250,13 +250,7 @@ more details at: https://github.com/monome/norns/blob/master/readme-setup.md
     ln -s ~/go/src/github.com/monome/maiden  
 
 
-### test  
-    ./maiden -debug -app app/build/ -data ~/norns/lua  
-
-## Maiden UI install
-https://github.com/monome/maiden/blob/dev/app/README.md
-
-### first install node.js  
+### install node.js  
 
     curl -sL https://deb.nodesource.com/setup_8.x 1 | sudo -E bash -  
     sudo apt-get install -y nodejs  
@@ -269,6 +263,10 @@ https://github.com/monome/maiden/blob/dev/app/README.md
     yarn install  
     yarn build  
 
+### test  
+    ./maiden -debug -app app/build/ -data ~/norns/lua  
+
+
 # Troubleshooting
 
 ### WiFi problem? (norns-init.service wont launch)  
@@ -280,42 +278,6 @@ run wifi scripts to set them up the first time
     ./wifi.sh on   
 
 reboot
-
-
-
-
-# USB Audio Config
-
-?????
-### blacklist onboard audio
-
-### Comment out options snd-usb-audio so it can load first
-    sudo nano /lib/modprobe.d/aliases.conf
-	`# options snd-usb-audio index=-2`
-
-### get your device name
-    aplay -l   
-
-### use that with hw:(card name here) below
-
-### Test if jackd is working  
-    export JACK_NO_AUDIO_RESERVATION=1  
-    jackd -R -P 95 -d alsa -d hw:PLAY -r 48000 -n 3 -p 128 -S -s  
-
-from shreeswifty
-you should have it @ 256 with 3 periods (-p flag) / try 2 periods if it makes noise
-
-
-### edit jack configs here
-    sudo nano ~/norns-image/config/jackdrc  
-    sudo nano ~/norns-image/config/norns-jack.service  
-
-### buttons-encoders
-
-check  in /boot/config.txt if it loads the button/encoder overlay:
-
-	# Buttons and encoders
-	dtoverlay=norns-buttons-encoders
 
 
 ## NORNS MODS FOR WM8731 codec
