@@ -4,18 +4,19 @@
     sudo apt-get install libasound-dev  
     sudo apt-get install alsa-utils  
 
-    sudo nano /boot/config.txt  
+    sudo nano /boot/config.txt 
+
+Add the following to config.txt 
 ```
-dtparam=audio=off 
-dtparam=i2c_arm=on
-dtparam=spi=on
-dtparam=i2s=on
-dtoverlay=i2s-mmap
-dtoverlay=rpi-proto
+    dtparam=audio=off 
+    dtparam=i2c_arm=on
+    dtparam=spi=on
+    dtparam=i2s=on
+    dtoverlay=i2s-mmap
+    dtoverlay=rpi-proto
 ```
 
-    sudo nano /etc/modprobe.d/alsa-base.conf  
-
+edit alsa.conf  
     sudo nano /usr/share/alsa/alsa.conf   
 
 comment out  
@@ -35,6 +36,8 @@ comment out
 	#pcm.modem cards.pcm.modem
 	#pcm.phoneline cards.pcm.phoneline
 ```
+
+restart alsa
     sudo /etc/init.d/alsa-utils restart  
 
 ### get your device name  
@@ -44,7 +47,7 @@ comment out
     sudo nano /etc/asound.conf  
 
 add
-
+```
      pcm.!default  {  
        type hw card 0  
      }  
@@ -52,6 +55,7 @@ add
     ctl.!default {  
       type hw card 0  
     }  
+```
 
 ### set mixer values
 
