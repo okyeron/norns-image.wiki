@@ -19,8 +19,8 @@
     sudo nano /usr/share/alsa/alsa.conf   
 
 comment out  
-
-`	#pcm.front cards.pcm.front`
+```
+	#pcm.front cards.pcm.front`
 	`#pcm.rear cards.pcm.rear`
 	`#pcm.center_lfe cards.pcm.center_lfe`
 	`#pcm.side cards.pcm.side`
@@ -34,7 +34,7 @@ comment out
 	`#pcm.hdmi cards.pcm.hdmi`
 	`#pcm.modem cards.pcm.modem`
 	`#pcm.phoneline cards.pcm.phoneline`
-	
+```
     sudo /etc/init.d/alsa-utils restart  
 
 ### get your device name  
