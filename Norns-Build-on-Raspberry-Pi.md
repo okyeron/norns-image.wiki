@@ -144,13 +144,16 @@ may also need to comment out Mixer line depending on your soundcard needs
 
     nano config/norns-jack.service  
 
-change to your soundcard if needed. if you're using a usb soundcard, you'll probably need to change buffer size (-p)   
+change to your soundcard if needed. if you're using a usb soundcard, you may need to change buffer size (-p)   
 
-    nano config/norns-maiden.service   
+(I think this is deprecated)
 
-change exec to `maiden` (not `maiden.arm`) Also get the file path right   
+~nano config/norns-maiden.service~ 
 
-    ExecStart=/home/we/maiden/maiden -fd 3 -app ./app/build -data /home/we/dust -doc /home/we/norns/doc  
+~change exec to `maiden` (not `maiden.arm`) Also get the file path right~   
+
+~ExecStart=/home/we/maiden/maiden -fd 3 -app ./app/build -data /home/we/dust -doc /home/we/norns/doc~
+
 
     nano scripts/init-norns.sh  
 
