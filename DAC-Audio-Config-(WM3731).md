@@ -17,6 +17,7 @@ Add the following to config.txt
 ```
 
 edit alsa.conf  
+
     sudo nano /usr/share/alsa/alsa.conf   
 
 comment out  
