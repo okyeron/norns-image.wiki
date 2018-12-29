@@ -1,5 +1,7 @@
 # Do you want to add drivers for these displays?
 
+do this before you run `make menuconfig`
+
 ### SSD1332
 ```	
 	# this one is already in the monome/linux distrib
