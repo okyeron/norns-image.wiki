@@ -84,7 +84,10 @@ root=/dev/mmcblk0p2 rootfstype=ext4 rootwait console=ttyAMA0,115200 consoleblank
 
     #sudo cp kernel/cmdline.txt /boot/
 
-### take updated files and sFTP to norns and run 
+### sFTP updated files to device
+
+sftp to `~/update`
+
 ```
 cd 180828  // or the appropriate update folder name
 sudo ./update.sh
