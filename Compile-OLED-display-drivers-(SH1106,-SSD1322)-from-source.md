@@ -1,4 +1,4 @@
-# Kernel UPDATE for OLED displays
+# OLED displays
 references:  
 https://github.com/notro/fbtft/wiki/Development  
 https://wiki.zerophone.org/index.php/Framebuffer_driver_for_SH1106  
