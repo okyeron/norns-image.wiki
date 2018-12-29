@@ -49,7 +49,7 @@ Unpack norns update tarball and make changes to sources
 
 `sudo nano ~/norns/matron/src/hardware/screen.c`
 
-edit at line 138 - change to fb1
+edit at line 138 - change fb0 to fb1
 ```
 void screen_init(void) {
 surfacefb = cairo_linuxfb_surface_create("/dev/fb0");
