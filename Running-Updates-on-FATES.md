@@ -75,7 +75,7 @@ Change .node_pattern for  monome devices in `matron/src/device/device_monitor.c`
 // or
         .node_pattern = "/dev/tty*"
 ```
-save, exit and then
+save, exit and then recompile norns
 
 ```
 cd ~/norns
