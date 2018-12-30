@@ -3,6 +3,11 @@
 do this before you run `make menuconfig`
 
 ### SSD1332
+
+Check to see if this is already enabled
+
+     sudo nano ~/linux/drivers/staging/fbtft/Makefile
+
 ```	
 	# this one is already in the monome/linux distrib
 	
