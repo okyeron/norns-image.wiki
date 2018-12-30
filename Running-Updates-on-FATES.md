@@ -35,49 +35,63 @@ Unpack norns update tarball and make changes to sources
 ```
 
 
-### NORNS
+### norns changes
 
-`sudo nano ~/norns/lua/menu.lua`  
+**modify menu.lua so you don't get battery errors causing problems**
 
 ```
- # remove/comment lines 553,554 
- # USE LUA COMMENTS OR THINGS WILL BREAK
- --if menu.alt == false then screen.text_right(norns.battery_percent)
- --else screen.text_right(norns.battery_current.."mA") end
+sudo nano ~/norns/lua/menu.lua
+```
+
+comment-out lines 294 and 296
+
+```
+ --screen.text("BAT " .. norns.battery_percent)
+   screen.move(127,10)
+ --screen.text(norns.battery_current .. "mA")
 ```
 
 
-`sudo nano ~/norns/matron/src/hardware/screen.c`
+**update screen.c to use the oled display**
+
+```
+sudo nano ~/norns/matron/src/hardware/screen.c
+```
 
 edit at line 138 - change fb0 to fb1
 ```
 void screen_init(void) {
-surfacefb = cairo_linuxfb_surface_create("/dev/fb0");
+surfacefb = cairo_linuxfb_surface_create("/dev/fb0"); // <-- change to fb1
 if(surfacefb == NULL) { return; }
 crfb = cairo_create(surfacefb);
 ```
 
 ## DIY grid change
-```
-// Change .node_pattern for  monome devices in matron/src/device/device_monitor.c, then rebuild norns
 
+Change .node_pattern for  monome devices in `matron/src/device/device_monitor.c`, then rebuild norns
+
+```
         .node_pattern = "/dev/ttyACM*"
 // or
         .node_pattern = "/dev/tty*"
 ```
+save, exit and then
 
+```
+cd ~/norns
+./waf
+```
 
-## update cmdline.txt ??
-note - `dwc_otg.speed=1` sets USB to version 1.1 - not needed in latest updates
+## update cmdline.txt 
 
 my version
 ```
-dwc_otg.lpm_enable=0 dwc_otg.speed=1 console=serial0,115200 console=tty1 root=PARTUUID=0dfdf7fb-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait fbcon=map:00
+dwc_otg.lpm_enable=0 console=serial0,115200 console=tty1 root=PARTUUID=0dfdf7fb-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait fbcon=map:00
 ```
 
-version in update
+version in most recent update
 ```
-root=/dev/mmcblk0p2 rootfstype=ext4 rootwait console=ttyAMA0,115200 consoleblank=0 fbcon=map:1 fsck.repair=yes quiet dwc_otg.speed=1
+root=/dev/mmcblk0p2 rootfstype=ext4 rootwait console=ttyAMA0,115200 consoleblank=0 fbcon=map:1 fsck.repair=yes quiet
 ```
 
 ### perhaps just comment out cmdline.txt update from update.sh
