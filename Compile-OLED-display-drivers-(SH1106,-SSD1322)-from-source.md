@@ -43,11 +43,11 @@ get headers if you need em - kernel headers need to match! (check your kernel ve
 ```
 sudo apt-get install raspberrypi-kernel-headers
 	
-cp /usr/src/linux-headers-4.14.49-v7+/Module.symvers .
-cp /usr/src/linux-headers-4.14.49-v7+/.config .
+cp /usr/src/linux-headers-4.14.52-v7+/Module.symvers .
+cp /usr/src/linux-headers-4.14.52-v7+/.config .
 
-sudo cp /lib/modules/$(uname -r)/source/Module.symvers .
-sudo cp /lib/modules/$(uname -r)/source/.config .
+sudo cp /lib/modules/4.14.52-v7+/source/Module.symvers .
+sudo cp /lib/modules/4.14.52-v7+/source/.config .
 
 ```
 
