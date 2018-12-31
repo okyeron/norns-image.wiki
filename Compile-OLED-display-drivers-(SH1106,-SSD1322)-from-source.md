@@ -128,8 +128,8 @@ sudo nano /etc/modprobe.d/fbtft_device.conf
 ```
 add whichever of the following you need
 ```
-	options fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
-	options fbtft_device custom name=fb_ssd1322 width=128 height=64 speed=16000000 gpios=reset:15,dc:14
+options fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
+options fbtft_device custom name=fb_ssd1322 width=128 height=64 speed=16000000 gpios=reset:15,dc:14
 ```
 
 * Edit /boot/cmdline.txt
