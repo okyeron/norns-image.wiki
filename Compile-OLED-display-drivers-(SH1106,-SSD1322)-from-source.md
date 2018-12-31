@@ -16,17 +16,17 @@ https://github.com/alidaf/raspberryPi/wiki/SSD1322(SPI)--fbtft-framebuffer-drive
 
 Needed for make menuconfig
 ```
-    sudo apt-get update
-    sudo apt-get dist-upgrade
-    sudo apt-get -y install libncurses5-dev
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get -y install libncurses5-dev
 ```
 
 this should already be done with norns install i think
 ```
-    sudo apt-get install git bc raspberrypi-kernel-headers
-    git clone --depth=1 https://github.com/raspberrypi/linux
+sudo apt-get install git bc raspberrypi-kernel-headers
+git clone --depth=1 https://github.com/raspberrypi/linux
 
-    cd ~/linux
+cd ~/linux
 ```
 
 sh1106 Driver file appears to already be in linux sources - but the set_gamma looks like it needs to be patched for 4.9 raspbian
@@ -68,48 +68,48 @@ run menuconfig
 Save, Exit and then 
 Always run 'make prepare' after changing the kernel config
 ```
-    make prepare
+make prepare
 
-    make -C ~/linux SUBDIRS=drivers/staging/fbtft modules
+make -C ~/linux SUBDIRS=drivers/staging/fbtft modules
 ```
 move the drivers   
 ```
-    sudo cp -v ~/linux/drivers/staging/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/staging/fbtft/
+sudo cp -v ~/linux/drivers/staging/fbtft/*.ko /lib/modules/$(uname -r)/kernel/drivers/staging/fbtft/
 
-    sudo depmod -a
+sudo depmod -a
 ```
 change the gpios below to what you have wired for your display
 ```
-    sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
-    sudo modprobe fbtft_device custom name=fb_ssd1322 debug=1 speed=16000000 gpios=reset:15,dc:14
+sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
+sudo modprobe fbtft_device custom name=fb_ssd1322 debug=1 speed=16000000 gpios=reset:15,dc:14
 ``` 
 check dmesg
 ```
-    dmesg
+dmesg
 ```    
 ### unload command if you need it for some reason
 ```
-    sudo modprobe -r fbtft_device
-    sudo modprobe -r fb_ssd1322
+sudo modprobe -r fbtft_device
+sudo modprobe -r fb_ssd1322
 ```    
    
 ### test with (will show login prompt)
 ```	
-    con2fbmap 1 1
+con2fbmap 1 1
 ```
 
 Some example Modprobe example commands:
 ```
-        #sudo modprobe fbtft_device name=adafruit13m debug=1 speed=2000000 gpios=reset:25,dc:23
-        #sudo modprobe fbtft_device custom name=fb_sh1106 gpios=reset:5,dc:6 speed=32000000
+#sudo modprobe fbtft_device name=adafruit13m debug=1 speed=2000000 gpios=reset:25,dc:23
+#sudo modprobe fbtft_device custom name=fb_sh1106 gpios=reset:5,dc:6 speed=32000000
 
-	sudo modprobe fbtft_device custom name=fb_ssd1322 debug=1 speed=16000000 gpios=reset:15,dc:14
+sudo modprobe fbtft_device custom name=fb_ssd1322 debug=1 speed=16000000 gpios=reset:15,dc:14
 
-        sudo modprobe fbtft_device custom name=fb_ssd1322 width=128 height=64 gpios=reset:15,dc:14
+sudo modprobe fbtft_device custom name=fb_ssd1322 width=128 height=64 gpios=reset:15,dc:14
 
-        sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
+sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
 
-        sudo modprobe fbtft_device name=adafruit22 debug=1 speed=2000000 gpios=reset:15,dc:14
+sudo modprobe fbtft_device name=adafruit22 debug=1 speed=2000000 gpios=reset:15,dc:14
 ```
          
 ## get oled to load at startup        
@@ -141,4 +141,5 @@ options fbtft_device custom name=fb_ssd1322 width=128 height=64 speed=16000000 g
     fbcon=map:00
 
 * Reboot and check the modules have loaded:
+
     lsmod
