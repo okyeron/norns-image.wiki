@@ -107,7 +107,7 @@ cd 180828  // or the appropriate update folder name
 sudo ./update.sh
 ```
 
-### WILL NEED TO RECOMPILE NORNS
+### WILL NEED TO RECOMPILE NORNS AFTER UPDATE
 ```
 cd ~/norns
 ./waf configure
