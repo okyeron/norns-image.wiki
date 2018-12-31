@@ -133,13 +133,14 @@ options fbtft_device custom name=fb_ssd1322 width=128 height=64 speed=16000000 g
 ```
 
 * Edit /boot/cmdline.txt
-
-    sudo nano /boot/cmdline.txt 
-
+```
+sudo nano /boot/cmdline.txt 
+```
 * Add to the end of the line:
-
-    fbcon=map:00
-
+```
+fbcon=map:00
+```
 * Reboot and check the modules have loaded:
-
-    lsmod
+```
+lsmod
+```
