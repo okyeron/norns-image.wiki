@@ -69,7 +69,9 @@ crfb = cairo_create(surfacefb);
 ## DIY grid change
 
 Change .node_pattern for  monome devices in `matron/src/device/device_monitor.c`, then rebuild norns
-
+```
+sudo nano ~/norns/matron/src/device/device_monitor.c
+```
 ```
         .node_pattern = "/dev/ttyACM*"
 // or
