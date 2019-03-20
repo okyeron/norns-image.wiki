@@ -19,12 +19,14 @@ Needed for make menuconfig
 sudo apt-get update
 sudo apt-get dist-upgrade
 sudo apt-get -y install libncurses5-dev
+sudo apt-get install git bc raspberrypi-kernel-headers
 ```
 
-this should already be done with norns install i think
 ```
-sudo apt-get install git bc raspberrypi-kernel-headers
 git clone --depth=1 https://github.com/raspberrypi/linux
+# or 
+git clone --depth=1 https://github.com/monome/linux
+
 
 cd ~/linux
 ```
@@ -39,24 +41,23 @@ may also need to confirm this matches what headers are available in the linux di
 ```
     uname -r
 ```
-get headers if you need em - kernel headers need to match! (check your kernel versions for these paths)
+check headers to see if they match
 ```
-sudo apt-get install raspberrypi-kernel-headers
-	
-cp /usr/src/linux-headers-4.14.52-v7+/Module.symvers .
-cp /usr/src/linux-headers-4.14.52-v7+/.config .
-
-sudo cp /lib/modules/4.14.52-v7+/source/Module.symvers .
-sudo cp /lib/modules/4.14.52-v7+/source/.config .
-
+ls /usr/src/linux-headers*
+ls /lib/modules/
+```
+```
+cp /usr/src/linux-headers-$(uname -r)/Module.symvers .
+cp /usr/src/linux-headers-$(uname -r)/.config .
 ```
 
-this needs to generate some scripts for later
+Use either make modules_prepare or make menuconfig to prepare configs
 ```
     make modules_prepare
+    #  select "m" for ssd1322
 ```
 
-run menuconfig
+menuconfig
 ```
     make menuconfig
 ```
@@ -78,6 +79,7 @@ sudo cp -v ~/linux/drivers/staging/fbtft/*.ko /lib/modules/$(uname -r)/kernel/dr
 
 sudo depmod -a
 ```
+## Test  
 change the gpios below to what you have wired for your display
 ```
 sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,dc:14
@@ -87,21 +89,24 @@ check dmesg
 ```
 dmesg
 ```    
-### unload command if you need it for some reason
-```
-sudo modprobe -r fbtft_device
-sudo modprobe -r fb_ssd1322
-```    
    
 ### test with (will show login prompt)
 ```	
 con2fbmap 1 1
 ```
 
+### unload command if you need it for some reason
+```
+sudo modprobe -r fbtft_device
+sudo modprobe -r fb_ssd1322
+```    
+
+
 Some example Modprobe example commands:
 ```
-#sudo modprobe fbtft_device name=adafruit13m debug=1 speed=2000000 gpios=reset:25,dc:23
-#sudo modprobe fbtft_device custom name=fb_sh1106 gpios=reset:5,dc:6 speed=32000000
+sudo modprobe fbtft_device name=adafruit13m debug=1 speed=2000000 gpios=reset:25,dc:23
+
+sudo modprobe fbtft_device custom name=fb_sh1106 gpios=reset:5,dc:6 speed=32000000
 
 sudo modprobe fbtft_device custom name=fb_ssd1322 debug=1 speed=16000000 gpios=reset:15,dc:14
 
@@ -111,7 +116,21 @@ sudo modprobe fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=res
 
 sudo modprobe fbtft_device name=adafruit22 debug=1 speed=2000000 gpios=reset:15,dc:14
 ```
-         
+
+### Set console not to use OLED display
+
+* Edit /boot/cmdline.txt
+```
+sudo nano /boot/cmdline.txt 
+```
+* Add to the end of the line:
+```
+fbcon=map:00
+```
+
+
+## this stuff is out of date - use display overlay instead
+    
 ## get oled to load at startup        
 
 * add a file:
@@ -132,14 +151,6 @@ options fbtft_device custom name=fb_sh1106 debug=1 speed=2000000 gpios=reset:15,
 options fbtft_device custom name=fb_ssd1322 width=128 height=64 speed=16000000 gpios=reset:15,dc:14
 ```
 
-* Edit /boot/cmdline.txt
-```
-sudo nano /boot/cmdline.txt 
-```
-* Add to the end of the line:
-```
-fbcon=map:00
-```
 * Reboot and check the modules have loaded:
 ```
 lsmod
