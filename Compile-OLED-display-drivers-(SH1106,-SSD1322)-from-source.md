@@ -31,6 +31,7 @@ git clone --depth=1 https://github.com/monome/linux
 cd ~/linux
 ```
 
+### sh1106
 sh1106 Driver file appears to already be in linux sources - but the set_gamma looks like it needs to be patched for 4.9 raspbian
 ```
     sed 's/u32 \*curves/unsigned long *curves/' drivers/staging/fbtft/fb_sh1106.c
@@ -57,7 +58,7 @@ Use either make modules_prepare or make menuconfig to prepare configs
     #  select "m" for ssd1322
 ```
 
-menuconfig
+or try menuconfig
 ```
     make menuconfig
 ```
