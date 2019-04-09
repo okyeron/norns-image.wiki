@@ -1,3 +1,5 @@
+NOT YET UPDATED FOR 2.0
+
 FATES - Norns on Raspberry Pi - How to do update?
 
 Unpack norns update tarball and make changes to sources
