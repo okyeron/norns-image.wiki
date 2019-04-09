@@ -1,4 +1,7 @@
 # OLED displays
+
+Compile OLED display drivers (SH1106, SSD1322) from source
+
 references:  
 https://github.com/notro/fbtft/wiki/Development  
 https://wiki.zerophone.org/index.php/Framebuffer_driver_for_SH1106  
